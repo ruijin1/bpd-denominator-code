@@ -1,0 +1,13 @@
+# Never commit real data or run-time outputs.
+data/*.csv
+outputs/*
+!outputs/README.md
+!data/README.md
+
+# Test/scratch directories
+_test_data/
+_test_output/
+
+# Python
+__pycache__/
+*.pyc
