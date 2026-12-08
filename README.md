@@ -75,14 +75,14 @@ Outputs (aggregate tables and JSON summaries) are written to `OUT_DIR`.
 
 The manuscript reports two audit steps that are reproduced here exactly:
 
-1. **Respiratory-support date correction (13 inconsistent episodes in 12 infants;
-   12 corrected, 1 excluded).** The raw event table had 13 episodes whose dates
-   fell wholly outside the birth-to-discharge interval (6 lay wholly before
-   birth, 7 ended after discharge); 10 were a year mis-keyed and 3 an error in
-   the day of the month. The correct dates were recovered for 12 of them and
-   applied by `01_...`, matched by the event primary key `Itemid` (no patient
-   identifiers); the remaining episode could not be verified and is excluded.
-   The corrected distribution is compared with the uncorrected one in `06_...`.
+1. **Respiratory-support date correction (13 episodes in 12 infants).** The raw
+   event table had 13 episodes whose dates fell wholly outside the
+   birth-to-discharge interval (6 lay wholly before birth, 7 ended after
+   discharge); 10 were a year mis-keyed, 3 an error in the day of the month, and
+   1 a year and a month mis-keyed. The correct dates were recovered for all 13
+   and applied by `01_...`, matched by the event primary key `Itemid` (no patient
+   identifiers). The corrected distribution is compared with the uncorrected one
+   in `06_...`.
 
 2. **Gestational-age correction (2 infants).** Two infants had an obstetric GA
    in the record that was impossible given their birth weight (500 g recorded

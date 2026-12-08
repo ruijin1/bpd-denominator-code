@@ -2,14 +2,15 @@
 """
 Step 01 — Date correction of the respiratory-support event table.
 
-Reads the raw (uncorrected) site_72_respsupport.csv and applies the 12
+Reads the raw (uncorrected) site_72_respsupport.csv and applies the 13
 corrections that were verified against the medical record. Each correction is
 matched by the event primary key `Itemid` (no patient identifiers are used).
 
-The 12 corrections span 11 infants (one infant has two events). In every case
+The 13 corrections span 12 infants (one infant has two events). In every case
 the returned interval fell wholly outside the birth-to-discharge interval, so
 the error was apparent from the dates alone (10 were a year mis-keyed, 3 an
-error in the day of the month). Corrected values were taken from the record.
+error in the day of the month, and 1 a year mis-keyed together with a month
+mis-keyed). Corrected values were taken from the record.
 
 Output: outputs/respsupport_corrected.csv
 """
@@ -32,6 +33,7 @@ CORRECTIONS = [
     (723194004, "CPAP/Bipap",       "2024-01-14", "2024-01-15"),
     (723194005, "高流量吸氧",       "2024-01-15", "2024-01-17"),
     (723428759, "无创高频机械通气", "2024-02-01", "2024-02-02"),
+    (723223783, "低流量吸氧",       "2023-07-05", "2023-07-07"),
 ]
 
 
