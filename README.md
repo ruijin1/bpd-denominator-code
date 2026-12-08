@@ -22,6 +22,10 @@ shared publicly even though the source data are restricted.
 | ±1 / ±3-day window sensitivity (PPV 52.5% / 60.0%) | `05_window_sensitivity.py` |
 | Denominator projection (13.4% -> 0–16.1%; composite 14.8% -> 29.2%) | `05_window_sensitivity.py` |
 | Pre-correction grade distribution 173 / 21 / 7 / 1 (any BPD 29) | `06_precorrection_distribution.py` |
+| 2018 revised NICHD definition: 175 / 19 / 5 / 3, any BPD 13.4%, moderate-to-severe 4.0% | `07_grade_2018.py` |
+| 2018 strict pass (grade withheld when FiO2 missing): 21/202 = 10.4%, no grade I | `07_grade_2018.py` |
+| 2018 grade III vs II: length of stay 69 vs 58 days, RSI-AUC 220 vs 200 | `07_grade_2018.py` |
+| 2018 grade IIIA (death between day 14 and 36 weeks' PMA): 1 of 5 deaths | `07_grade_2018.py` |
 | Grade changes after correction: 4 infants (1->0, 3->0, 1->0, 0->2) | `06_precorrection_distribution.py` |
 
 ## Directory layout
@@ -37,6 +41,7 @@ data/README.md                       # where to put the raw data + schema
 04_grade_and_ppv.py                  # core: grade assignment + accuracy
 05_window_sensitivity.py             # window sensitivity + projection
 06_precorrection_distribution.py     # grade before vs after correction
+07_grade_2018.py                     # parallel grading by the 2018 definition
 ```
 
 ## Requirements
@@ -67,6 +72,7 @@ python 03_prepare_analysis.py
 python 04_grade_and_ppv.py
 python 05_window_sensitivity.py
 python 06_precorrection_distribution.py
+python 07_grade_2018.py            # requires the output of step 04
 ```
 
 Outputs (aggregate tables and JSON summaries) are written to `OUT_DIR`.
@@ -77,9 +83,10 @@ The manuscript reports two audit steps that are reproduced here exactly:
 
 1. **Respiratory-support date correction (13 episodes in 12 infants).** The raw
    event table had 13 episodes whose dates fell wholly outside the
-   birth-to-discharge interval (6 lay wholly before birth, 7 ended after
-   discharge); 10 involved a mis-keyed year and 3 an error in the day or month of a
-   single date. The correct dates were recovered for all 13
+   birth-to-discharge interval: 6 began before birth (3 of them wholly before
+   birth) and 7 ended after discharge (4 of them wholly after discharge), with
+   no overlap between the two groups; 10 involved a mis-keyed year and 3 an
+   error in the day or month of a single date. The correct dates were recovered for all 13
    and applied by `01_...`, matched by the event primary key `Itemid` (no patient
    identifiers). The corrected distribution is compared with the uncorrected one
    in `06_...`.
